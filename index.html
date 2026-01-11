@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太陽光パネル撤去・屋根の復旧専門 | 安心のワンストップ対応</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5B7B53;
+            --primary-light: #F8FAF8;
+            --accent: #E67E22;
+            --accent-soft: #FFF9F3;
+            --danger-soft: #FFF5F5;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --bg-white: #FFFFFF;
+            --bg-light: #FBFAF8;
+            --white: #FFFFFF;
+            --border-light: #EEEEEE;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.03);
+            --shadow-medium: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        h1, h2, h3 { font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; line-height: 1.4; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-accent { background: var(--accent); color: var(--white); box-shadow: 0 4px 15px rgba(230,126,34,0.2); }
+        .btn-line { background: #06C755; color: var(--white); }
+
+        /* Titles */
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 28px; color: var(--primary); display: inline-block; position: relative; padding-bottom: 12px; }
+        .section-title h2::after { content: ''; width: 40px; height: 3px; background: var(--accent); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+        .section-title p { color: var(--text-sub); margin-top: 12px; font-size: 15px; padding: 0 10px; }
+
+        /* Header */
+        header { background: rgba(255,255,255,0.98); padding: 12px 0; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #F0F0F0; backdrop-filter: blur(8px); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 16px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+        .header-contact { display: flex; align-items: center; gap: 15px; }
+        .tel-info { text-align: right; }
+        .tel-num { font-size: 18px; font-weight: 700; color: var(--text-main); display: block; }
+
+        /* First View */
+        .fv {
+            padding: 40px 0 60px;
+            background: radial-gradient(circle at top right, var(--primary-light), var(--bg-white));
+        }
+        .fv-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; }
+        .fv-text h1 { font-size: 32px; margin-bottom: 20px; color: var(--primary); }
+        .fv-text p { font-size: 16px; margin-bottom: 25px; color: var(--text-sub); }
+        .fv-image img { width: 100%; border-radius: 24px; box-shadow: var(--shadow-medium); height: 350px; object-fit: cover; }
+        
+        .trust-badges { display: flex; gap: 8px; margin-top: 25px; flex-wrap: wrap; }
+        .badge { background: var(--white); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--primary); border: 1px solid #EAEAEA; }
+
+        /* Trigger Section */
+        .triggers { padding: 60px 0; background: var(--bg-light); }
+        .trigger-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .trigger-card { display: flex; flex-direction: column; gap: 15px; padding: 25px; background: var(--white); border-radius: 20px; box-shadow: var(--shadow-soft); }
+        .trigger-card i { font-size: 24px; color: var(--accent); }
+        .trigger-card h3 { font-size: 17px; color: var(--primary); }
+        .trigger-card p { font-size: 14px; color: var(--text-sub); }
+
+        /* Gallery Section */
+        .gallery { padding: 60px 0; background: var(--bg-white); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .gallery-item { border-radius: 15px; overflow: hidden; box-shadow: var(--shadow-soft); position: relative; height: 200px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+        .gallery-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px; background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 700; text-align: center; }
+
+        /* Concept Section */
+        .concept { padding: 60px 0; background: var(--bg-light); }
+        .concept-box { display: flex; gap: 40px; align-items: center; }
+        .concept-text h3 { font-size: 24px; margin-bottom: 15px; color: var(--primary); }
+        .concept-image { flex-shrink: 0; width: 40％; }
+        .concept-image img { width: 100%; border-radius: 20px; box-shadow: var(--shadow-medium); height: 280px; object-fit: cover; }
+
+        /* Risks Section */
+        .risks { padding: 60px 0; background: var(--bg-white); }
+        .risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .risk-item { background: var(--danger-soft); padding: 30px; border-radius: 20px; border: 1px solid #FEE2E2; }
+        .risk-item h4 { color: #DC2626; font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .risk-item li { position: relative; padding-left: 20px; margin-bottom: 10px; color: var(--text-main); font-size: 14px; list-style: none; }
+        .risk-item li::before { content: '\f00d'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; color: #DC2626; }
+
+        /* Price Section */
+        .price { padding: 60px 0; background: var(--bg-light); }
+        .price-card { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-soft); }
+        .price-row { display: grid; grid-template-columns: 1fr 1fr 1.5fr; border-bottom: 1px solid var(--border-light); padding: 20px; background: var(--white); }
+        .price-header { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+        .scaffold-tip { background: var(--accent-soft); padding: 25px; border-radius: 15px; margin-top: 30px; border: 1px solid #FFE8D0; display: flex; gap: 15px; align-items: flex-start; }
+        .scaffold-tip i { font-size: 24px; color: var(--accent); margin-top: 4px; }
+        .scaffold-tip p { font-size: 14px; }
+
+        /* Strengths Section */
+        .strengths { padding: 60px 0; background: var(--bg-white); }
+        .strength-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .strength-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-soft); border: 1px solid var(--border-light); text-align: center; }
+        .strength-img { width: 100%; height: 160px; object-fit: cover; }
+        .strength-content { padding: 20px; }
+        .strength-card i { font-size: 28px; color: var(--primary); margin-bottom: 12px; display: block; }
+        .strength-card h3 { font-size: 16px; margin-bottom: 10px; color: var(--primary); }
+        .strength-card p { font-size: 13px; color: var(--text-sub); }
+
+        /* Footer CTA */
+        .cta-footer { padding: 60px 0 100px; text-align: center; background: radial-gradient(circle at bottom, var(--primary-light), var(--bg-white)); }
+        .cta-footer h2 { font-size: 26px; margin-bottom: 15px; color: var(--primary); }
+        .cta-btns { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 30px; }
+        .cta-btns .btn { width: 100%; max-width: 400px; }
+
+        /* Floating CTA */
+        .floating-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; display: grid; grid-template-columns: 1fr 1.2fr; box-shadow: 0 -5px 15px rgba(0,0,0,0.1); }
+        .floating-cta .btn { border-radius: 0; padding: 15px 10px; font-size: 14px; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .fv-grid { grid-template-columns: 1fr; text-align: center; }
+            .fv-text h1 { font-size: 28px; }
+            .fv-image { order: -1; }
+            .fv-image img { height: 250px; }
+            .trust-badges { justify-content: center; }
+            
+            .concept-box { flex-direction: column; text-align: center; }
+            .concept-image { width: 100%; }
+            .concept-image img { height: 220px; }
+            
+            .trigger-grid, .risk-grid, .strength-grid, .gallery-grid { grid-template-columns: 1fr; }
+            
+            .price-header { display: none; }
+            .price-row { grid-template-columns: 1fr; padding: 20px; gap: 8px; border-bottom: 8px solid var(--bg-light); }
+            .price-row > div:nth-child(1) { font-weight: 700; color: var(--primary); font-size: 16px; }
+            .price-row > div:nth-child(2) { font-size: 20px; font-weight: 700; color: var(--accent); }
+            .price-row > div:nth-child(3) { font-size: 13px; color: var(--text-sub); }
+
+            .header-contact .tel-info, header .btn { display: none; }
+            .header-inner { justify-content: center; }
+            .logo { font-size: 15px; }
+
+            .section-title h2 { font-size: 24px; }
+        }
+
+        /* Smallest Screen tweaks */
+        @media (max-width: 480px) {
+            .fv-text h1 { font-size: 24px; }
+            .btn { padding: 15px 20px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <i class="fa-solid fa-house-circle-check"></i>
+                <span>屋根ケア・パネル撤去相談室</span>
+            </div>
+            <div class="header-contact">
+                <div class="tel-info">
+                    <span style="font-size: 10px; color: var(--text-sub);">お電話相談</span>
+                    <span class="tel-num">0120-000-000</span>
+                </div>
+                <a href="#contact" class="btn btn-accent" style="padding: 10px 20px; font-size: 13px;">無料見積もり</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="fv">
+        <div class="container fv-grid">
+            <div class="fv-text">
+                <h1>パネルを外したあとも、<br>ずっと続く「安心」を。</h1>
+                <p>住宅用太陽光パネルの撤去から、その後の屋根の防水・修繕まで。ご自宅の価値を守る丁寧な施工をお約束します。</p>
+                <div class="fv-cta-desktop" style="display: block;">
+                    <a href="#" class="btn btn-line" style="width: 100%; margin-bottom: 12px;">
+                        <i class="fa-brands fa-line"></i> LINEで写真を送って無料概算
+                    </a>
+                    <a href="#contact" class="btn btn-accent" style="width: 100%;">
+                        現地調査を依頼する（無料）
+                    </a>
+                </div>
+                <div class="trust-badges">
+                    <span class="badge">産廃エキスパート認定</span>
+                    <span class="badge">1級屋根施工技士在籍</span>
+                    <span class="badge">最長10年施工保証</span>
+                </div>
+            </div>
+            <div class="fv-image">
+                <!-- 住宅用太陽光パネルのイメージ画像 -->
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=800" 
+                     alt="" 
+                     onerror="this.src='https://placehold.co/600x420?text=Residential+Solar+House'">
+            </div>
+        </div>
+    </section>
+
+    <section class="triggers">
+        <div class="container">
+            <div class="section-title">
+                <h2>こんなお悩みはありませんか？</h2>
+                <p>多くの方が15年〜20年を機に検討を始められています。</p>
+            </div>
+            <div class="trigger-grid">
+                <div class="trigger-card">
+                    <i class="fa-solid fa-paint-roller"></i>
+                    <h3>屋根の塗り替えをしたい</h3>
+                    <p>パネルの下が塗れないと塗装業者に言われ、撤去か維持か迷っている。</p>
+                </div>
+                <div class="trigger-card">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <h3>設置から15年以上経過</h3>
+                    <p>発電効率が落ち、パワーコンディショナの交換費用を出すなら撤去したい。</p>
+                </div>
+                <div class="trigger-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>災害への不安</h3>
+                    <p>近年の大型台風。住宅地でのパネル飛散や屋根への負担が心配。</p>
+                </div>
+                <div class="trigger-card">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <h3>卒FIT後の維持費</h3>
+                    <p>売電収入が減り、点検などのメンテナンス費用の方が重荷になっている。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>住宅用パネル撤去の様子</h2>
+                <p>一軒一軒の屋根に合わせた最適な工法で対応します。</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&q=80&w=600" alt="住宅用パネルの点検">
+                    <div class="gallery-label">パネルの状態を細かくチェック</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b354bcadc0e2?auto=format&fit=crop&q=80&w=600" alt="屋根での作業">
+                    <div class="gallery-label">熟練職人による安全な取り外し</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=600" alt="メンテナンス後の屋根">
+                    <div class="gallery-label">撤去後の屋根復旧・清掃</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="concept">
+        <div class="container">
+            <div class="concept-box">
+                <div class="concept-image">
+                    <img src="https://images.unsplash.com/photo-1635350736475-c8cef4b21906?auto=format&fit=crop&q=80&w=800" alt="屋根のチェック">
+                </div>
+                <div class="concept-text">
+                    <h3>外した「あと」が最も重要です。</h3>
+                    <p>パネルを外すことは、長年守ってきた屋根を「裸にする」繊細な作業です。特に重要なのが、パネルを固定していた<b>住宅特有のビス穴の処理</b>です。</p>
+                    <p>ここを適当に埋めるだけでは、数年後に必ず雨漏りを引き起こします。屋根の専門家として、高耐久な防水処理を施し、載せる前よりも安心な状態へ復元します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="risks">
+        <div class="container">
+            <div class="section-title">
+                <h2>「安さ」だけで選ぶリスク</h2>
+                <p>不適切な施工は建物全体の寿命を縮めることになります。</p>
+            </div>
+            <div class="risk-grid">
+                <div class="risk-item">
+                    <h4><i class="fa-solid fa-circle-exclamation"></i> 技術面のリスク</h4>
+                    <ul>
+                        <li>不適切な防水処理による雨漏り</li>
+                        <li>パワーコンディショナの絶縁処理ミス</li>
+                        <li>作業中の雨樋や軒先の破損</li>
+                    </ul>
+                </div>
+                <div class="risk-item">
+                    <h4><i class="fa-solid fa-gavel"></i> 法規面のリスク</h4>
+                    <ul>
+                        <li>不法投棄による施主様への法的責任</li>
+                        <li>アスベスト屋根の不適切な取り扱い</li>
+                        <li>近隣住民への配慮不足によるトラブル</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="price">
+        <div class="container">
+            <div class="section-title">
+                <h2>住宅用パネルの撤去費用</h2>
+                <p>一戸建て（3〜5kW）の標準的な費用目安です。</p>
+            </div>
+            <div class="price-card">
+                <div class="price-row price-header">
+                    <div>項目</div>
+                    <div>費用目安</div>
+                    <div>内容</div>
+                </div>
+                <div class="price-row">
+                    <div>撤去・解体作業費</div>
+                    <div>10.5万円 〜</div>
+                    <div>パネル・架台の取り外し、配線絶縁処理</div>
+                </div>
+                <div class="price-row">
+                    <div>産廃運搬・処分費</div>
+                    <div>5.5万円 〜</div>
+                    <div>適正なリサイクル処理、証明書発行</div>
+                </div>
+                <div class="price-row">
+                    <div>屋根防水復旧費</div>
+                    <div>2.2万円 〜</div>
+                    <div>住宅材に合わせた高耐久防水シール処理</div>
+                </div>
+            </div>
+            <div class="scaffold-tip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <p><b>さらにお得に：</b>外壁や屋根の塗り替えと時期を合わせれば、足場代を一度で済ませることができ、トータルコストを約10万円節約できます。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="strengths">
+        <div class="container">
+            <div class="section-title">
+                <h2>私たちが選ばれる理由</h2>
+            </div>
+            <div class="strength-grid">
+                <div class="strength-card">
+                    <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&q=80&w=600" alt="綺麗な住宅" class="strength-img">
+                    <div class="strength-content">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                        <h3>完全自社施工の品質</h3>
+                        <p>一戸建てを熟知した自社職人が、家の価値を守りながら丁寧に作業します。</p>
+                    </div>
+                </div>
+                <div class="strength-card">
+                    <img src="https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&q=80&w=600" alt="パネルのアップ" class="strength-img">
+                    <div class="strength-content">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <h3>家庭用機器の買取対応</h3>
+                        <p>まだ使えるパネルは買取を実施。撤去費用の負担を最小限に抑えます。</p>
+                    </div>
+                </div>
+                <div class="strength-card">
+                    <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&q=80&w=600" alt="相談スタッフ" class="strength-img">
+                    <div class="strength-content">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <h3>申請代行も丸ごとお任せ</h3>
+                        <p>FIT廃止届など、個人では難しい書類作成も無料でサポートします。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-footer" id="contact">
+        <div class="container">
+            <h2>まずはお気軽に、屋根の診断を。</h2>
+            <p>強引な勧誘は一切ございません。ご家族でじっくりご検討ください。</p>
+            <div class="cta-btns">
+                <a href="#" class="btn btn-line">
+                    <i class="fa-brands fa-line"></i> LINEで写真を送って相談
+                </a>
+                <a href="#" class="btn btn-accent">
+                    メールで無料お見積り
+                </a>
+            </div>
+            <div style="margin-top: 40px;">
+                <p style="font-size: 13px; color: var(--text-sub);">お急ぎの方はお電話で</p>
+                <p style="font-size: 28px; font-weight: 700; color: var(--text-main);">0120-000-000</p>
+                <p style="font-size: 12px; color: var(--text-sub);">年中無休 9:00 - 19:00</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="floating-cta">
+        <a href="#" class="btn btn-line"><i class="fa-brands fa-line"></i> LINE相談</a>
+        <a href="#" class="btn btn-accent"><i class="fa-solid fa-calendar-check"></i> 無料見積り</a>
+    </div>
+
+</body>
+</html>
